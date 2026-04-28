@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejercicios DOM</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 700px; margin: 40px auto; padding: 0 20px; }
+    h2 { border-bottom: 2px solid #333; padding-bottom: 6px; }
+    section { margin-bottom: 40px; }
+    ul { list-style: disc; padding-left: 20px; }
+    .resaltado { background-color: yellow; font-weight: bold; }
+    button { margin: 4px; padding: 6px 12px; cursor: pointer; }
+    input[type="text"] { padding: 6px; width: 200px; }
+    .lista-valores { margin-top: 10px; }
+    .tarjeta {
+      border: 1px solid #ccc; border-radius: 8px;
+      padding: 12px; margin: 8px 0; display: flex;
+      align-items: center; gap: 14px; background: #f9f9f9;
+    }
+    .tarjeta img { width: 60px; height: 60px; object-fit: cover; border-radius: 6px; }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+    1. Crear una lista dinámica
+    Usando un array de nombres, crea dinámicamente elementos <li>
+    dentro de un <ul> en el DOM.
+  ============================================================ -->
+  <section>
+    <h2>1. Lista dinámica</h2>
+    <ul id="lista-nombres"></ul>
+  </section>
+
+  <script>
+    // 1. Crear una lista dinámica
+    const nombres = ["Ana", "Carlos", "Beatriz", "Luis", "María"];
+    const ul = document.getElementById("lista-nombres");
+
+    nombres.forEach(nombre => {
+      const li = document.createElement("li");
+      li.textContent = nombre;
+      ul.appendChild(li);
+    });
+  </script>
+
+
+  <!-- ============================================================
+    2. Modificar contenido de un elemento por su ID
+    Usa una función que reciba un ID y un nuevo texto, modificando
+    el contenido del elemento correspondiente.
+  ============================================================ -->
+  <section>
+    <h2>2. Modificar contenido por ID</h2>
+    <p id="parrafo-demo">Texto original del párrafo.</p>
+    <button onclick="modificarContenido('parrafo-demo', 'Texto modificado correctamente ✅')">
+      Modificar texto
+    </button>
+  </section>
+
+  <script>
+    // 2. Modificar contenido de un elemento por su ID
+    function modificarContenido(id, nuevoTexto) {
+      const elemento = document.getElementById(id);
+      if (elemento) {
+        elemento.textContent = nuevoTexto;
+      }
+    }
+  </script>
+
+
+  <!-- ============================================================
+    3. Agregar y quitar clases en elementos
+    Crea una función que agregue o elimine una clase específica en
+    un elemento HTML cuando se haga clic en él.
+  ============================================================ -->
+  <section>
+    <h2>3. Agregar / quitar clases</h2>
+    <p id="texto-clase" onclick="toggleClase('texto-clase', 'resaltado')" style="cursor:pointer;">
+      Hacé clic aquí para resaltarme (toggle clase).
+    </p>
+  </section>
+
+  <script>
+    // 3. Agregar y quitar clases en elementos
+    function toggleClase(id, clase) {
+      const elemento = document.getElementById(id);
+      if (elemento) {
+        elemento.classList.toggle(clase);
+      }
+    }
+  </script>
+
+
+  <!-- ============================================================
+    4. Formulario dinámico
+    Captura los valores ingresados en un formulario y guárdalos
+    en un array. Luego, muestra estos valores en el DOM.
+  ============================================================ -->
+  <section>
+    <h2>4. Formulario dinámico</h2>
+    <input type="text" id="campo-input" placeholder="Ingresá un valor" />
+    <button onclick="agregarValor()">Agregar</button>
+    <ul id="lista-valores" class="lista-valores"></ul>
+  </section>
+
+  <script>
+    // 4. Formulario dinámico
+    const valoresGuardados = [];
+
+    function agregarValor() {
+      const input = document.getElementById("campo-input");
+      const valor = input.value.trim();
+
+      if (valor === "") return;
+
+      valoresGuardados.push(valor);
+      input.value = "";
+
+      const lista = document.getElementById("lista-valores");
+      const li = document.createElement("li");
+      li.textContent = valor;
+      lista.appendChild(li);
+    }
+  </script>
+
+
+  <!-- ============================================================
+    5. Generación de tarjetas con datos de un array
+    Usando un array de objetos con información de productos,
+    genera dinámicamente tarjetas (<div> con <p> e <img>) en el DOM.
+  ============================================================ -->
+  <section>
+    <h2>5. Tarjetas desde array de objetos</h2>
+    <div id="contenedor-tarjetas"></div>
+  </section>
+
+  <script>
+    // 5. Generación de tarjetas con datos de un array
+    const productos = [
+      { nombre: "Laptop",    precio: "$1200", imagen: "https://placehold.co/60x60?text=💻" },
+      { nombre: "Auriculares", precio: "$80",  imagen: "https://placehold.co/60x60?text=🎧" },
+      { nombre: "Teclado",   precio: "$45",  imagen: "https://placehold.co/60x60?text=⌨️" },
+      { nombre: "Monitor",   precio: "$350", imagen: "https://placehold.co/60x60?text=🖥️" },
+    ];
+
+    const contenedor = document.getElementById("contenedor-tarjetas");
+
+    productos.forEach(producto => {
+      const tarjeta = document.createElement("div");
+      tarjeta.classList.add("tarjeta");
+
+      const img = document.createElement("img");
+      img.src = producto.imagen;
+      img.alt = producto.nombre;
+
+      const nombre = document.createElement("p");
+      nombre.textContent = `📦 ${producto.nombre}`;
+      nombre.style.fontWeight = "bold";
+
+      const precio = document.createElement("p");
+      precio.textContent = `💲 ${producto.precio}`;
+
+      tarjeta.appendChild(img);
+      tarjeta.appendChild(nombre);
+      tarjeta.appendChild(precio);
+      contenedor.appendChild(tarjeta);
+    });
+  </script>
+
+</body>
+</html>
